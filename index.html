@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tiny Teams — Produtos de inteligência artificial para simplificar a vida das pessoas." />
+  <title>Tiny Teams</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0A0A0A;
+      --white:   #FFFFFF;
+      --gray-50: #F7F7F7;
+      --gray-100:#EFEFEF;
+      --gray-400:#9CA3AF;
+      --gray-600:#4B5563;
+      --radius:  6px;
+      --font-head: 'Space Grotesk', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-logo img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--black); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--black);
+      color: var(--white);
+      border: 1.5px solid var(--black);
+    }
+
+    .btn-primary:hover {
+      background: #222;
+      border-color: #222;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--black);
+      border: 1.5px solid var(--black);
+    }
+
+    .btn-outline:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      padding: 80px 24px;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-dots {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 70% 70% at 80% 50%, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 80% 50%, black 30%, transparent 80%);
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--black);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: normal;
+      position: relative;
+      display: inline-block;
+    }
+
+    h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--black);
+      border-radius: 2px;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--gray-600);
+      max-width: 480px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: 16px;
+      padding: 32px;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.06);
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-card-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--black);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-card-icon svg { width: 20px; height: 20px; fill: var(--white); }
+
+    .hero-card-title {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .hero-card-sub {
+      font-size: 0.78rem;
+      color: var(--gray-400);
+    }
+
+    .progress-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .progress-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--gray-600);
+    }
+
+    .progress-bar-track {
+      height: 6px;
+      background: var(--gray-100);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--black);
+      border-radius: 100px;
+      transition: width 1.2s ease;
+    }
+
+    .hero-card-stat {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--gray-100);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: block;
+    }
+    .stat-label { font-size: 0.72rem; color: var(--gray-400); }
+
+    /* ── SECTIONS ── */
+    section { padding: 96px 24px; }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── SOBRE ── */
+    #sobre { background: var(--gray-50); }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .sobre-text h2 { margin-bottom: 16px; }
+
+    .sobre-text p {
+      color: var(--gray-600);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: 10px;
+    }
+
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--black);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pillar-icon svg { width: 16px; height: 16px; }
+
+    .pillar-content strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .pillar-content span {
+      font-size: 0.83rem;
+      color: var(--gray-600);
+    }
+
+    /* Sobre visual: geometric logo echo */
+    .sobre-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .geo-grid {
+      display: grid;
+      grid-template-columns: 1fr 2px 1fr;
+      gap: 16px;
+      padding: 40px;
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: 16px;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.04);
+    }
+
+    .geo-col { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+
+    .geo-divider {
+      background: var(--gray-100);
+      border-radius: 2px;
+      align-self: stretch;
+    }
+
+    .geo-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--black);
+    }
+
+    .geo-rect {
+      width: 52px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--black);
+    }
+
+    .geo-circle.outline, .geo-rect.outline {
+      background: transparent;
+      border: 2px solid var(--gray-100);
+    }
+
+    /* ── PRODUTOS ── */
+    #produtos { background: var(--white); }
+
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .product-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--gray-100);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .product-info {
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .product-tag {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      align-self: flex-start;
+    }
+
+    .product-info h3 {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .product-info p {
+      font-size: 0.95rem;
+      color: var(--gray-600);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .product-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .product-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--gray-600);
+    }
+
+    .product-features li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--black);
+      flex-shrink: 0;
+    }
+
+    .product-visual {
+      background: var(--gray-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(0,0,0,0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .app-mockup {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: 20px;
+      padding: 20px;
+      width: 220px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 1;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .app-avatar {
+      width: 32px;
+      height: 32px;
+      background: var(--black);
+      border-radius: 50%;
+    }
+
+    .app-name { font-family: var(--font-head); font-size: 0.78rem; font-weight: 600; }
+    .app-date { font-size: 0.68rem; color: var(--gray-400); }
+
+    .app-metric {
+      background: var(--gray-50);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .app-metric-label { font-size: 0.68rem; color: var(--gray-400); margin-bottom: 4px; }
+
+    .app-metric-value {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .app-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 48px;
+      margin-top: 6px;
+    }
+
+    .app-bar {
+      flex: 1;
+      background: var(--black);
+      border-radius: 3px 3px 0 0;
+      opacity: 0.15;
+    }
+
+    .app-bar.active { opacity: 1; }
+
+    .app-streak {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .app-streak-label { font-size: 0.68rem; opacity: 0.7; }
+    .app-streak-value { font-family: var(--font-head); font-size: 0.9rem; font-weight: 700; }
+
+    /* ── CONTATO ── */
+    #contato { background: var(--black); color: var(--white); }
+
+    #contato .section-tag { color: rgba(255,255,255,0.4); }
+    #contato h2 { color: var(--white); }
+    #contato .section-desc { color: rgba(255,255,255,0.6); }
+
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .contact-item:hover { border-color: rgba(255,255,255,0.25); }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg { width: 18px; height: 18px; stroke: var(--white); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .contact-text strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .contact-text span {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .contact-cta-box {
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .contact-cta-box h3 {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .contact-cta-box p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--black);
+      border: 1.5px solid var(--white);
+    }
+
+    .btn-white:hover {
+      background: rgba(255,255,255,0.88);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      color: rgba(255,255,255,0.4);
+      padding: 32px 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo img {
+      height: 24px;
+      width: auto;
+      opacity: 0.5;
+      filter: invert(1);
+    }
+
+    .footer-copy { font-size: 0.8rem; }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 840px) {
+      .hero-inner,
+      .sobre-grid,
+      .product-card,
+      .contato-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero { min-height: auto; padding: 60px 24px; }
+
+      .hero-visual { display: none; }
+
+      .products-header { flex-direction: column; align-items: flex-start; }
+
+      .product-info { padding: 32px 28px; }
+
+      .product-visual { padding: 32px; min-height: 260px; }
+
+      .sobre-visual { display: none; }
+
+      .nav-links { display: none; }
+
+      .contact-cta-box { padding: 24px; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    /* focus visible */
+    :focus-visible {
+      outline: 2px solid var(--black);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="Tiny Teams">
+        <img src="assets/logo.png" alt="Tiny Teams" />
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="tel:+5541995984948" class="btn btn-primary">Fale conosco</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Início">
+    <div class="hero-bg-dots" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          Inteligência Artificial
+        </div>
+        <h1>Produtos de IA que <em>simplificam</em> a vida</h1>
+        <p class="hero-sub">
+          A Tiny Teams constrói produtos inteligentes e focados em resolver problemas reais,
+          tornando tecnologia avançada acessível para todos.
+        </p>
+        <div class="hero-actions">
+          <a href="#produtos" class="btn btn-primary">Conheça o GLProgress</a>
+          <a href="#sobre" class="btn btn-outline">Saiba mais</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="hero-card-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="hero-card-title">GLProgress</div>
+              <div class="hero-card-sub">Acompanhamento inteligente</div>
+            </div>
+          </div>
+          <ul class="progress-list" aria-label="Métricas do tratamento">
+            <li class="progress-item">
+              <div class="progress-label">
+                <span>Semanas de tratamento</span>
+                <span>12 sem</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" style="width: 75%" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </li>
+            <li class="progress-item">
+              <div class="progress-label">
+                <span>Meta de perda de peso</span>
+                <span>68%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" style="width: 68%"></div>
+              </div>
+            </li>
+            <li class="progress-item">
+              <div class="progress-label">
+                <span>Consistência semanal</span>
+                <span>92%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" style="width: 92%"></div>
+              </div>
+            </li>
+          </ul>
+          <div class="hero-card-stat">
+            <div class="stat-item">
+              <span class="stat-number">−8,4kg</span>
+              <span class="stat-label">Peso perdido</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">12 sem</span>
+              <span class="stat-label">Em tratamento</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">92%</span>
+              <span class="stat-label">Aderência</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" aria-labelledby="sobre-title">
+    <div class="section-inner">
+      <div class="sobre-grid">
+        <div class="sobre-text">
+          <p class="section-tag">Sobre nós</p>
+          <h2 id="sobre-title">Pequenos times, grandes impactos</h2>
+          <p>
+            A Tiny Teams nasceu da crença de que times enxutos e movidos por inteligência artificial
+            podem criar produtos tão poderosos quanto grandes corporações.
+          </p>
+          <p>
+            Desenvolvemos soluções digitais que unem simplicidade de uso com tecnologia de ponta,
+            sempre com foco em resolver problemas reais do dia a dia das pessoas.
+          </p>
+          <div class="pillars" role="list">
+            <div class="pillar" role="listitem">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+                </svg>
+              </div>
+              <div class="pillar-content">
+                <strong>Velocidade com qualidade</strong>
+                <span>Ciclos curtos, entregas rápidas e produto que funciona de verdade.</span>
+              </div>
+            </div>
+            <div class="pillar" role="listitem">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.44-4.14Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.44-4.14Z"/>
+                </svg>
+              </div>
+              <div class="pillar-content">
+                <strong>IA como ferramenta, não promessa</strong>
+                <span>Aplicamos inteligência artificial onde ela realmente agrega valor.</span>
+              </div>
+            </div>
+            <div class="pillar" role="listitem">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <div class="pillar-content">
+                <strong>Foco no usuário final</strong>
+                <span>Produtos simples o suficiente para qualquer pessoa usar com confiança.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sobre-visual" aria-hidden="true">
+          <div class="geo-grid">
+            <div class="geo-col">
+              <div class="geo-circle"></div>
+              <div class="geo-rect"></div>
+              <div class="geo-circle"></div>
+            </div>
+            <div class="geo-divider"></div>
+            <div class="geo-col">
+              <div class="geo-circle outline"></div>
+              <div class="geo-rect outline"></div>
+              <div class="geo-circle outline"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section id="produtos" aria-labelledby="produtos-title">
+    <div class="section-inner">
+      <div class="products-header">
+        <div>
+          <p class="section-tag">Nossos produtos</p>
+          <h2 id="produtos-title">Tecnologia com propósito</h2>
+        </div>
+        <p class="section-desc" style="max-width: 340px;">
+          Cada produto nasce de um problema real e é construído para durar.
+        </p>
+      </div>
+
+      <div class="product-card" aria-label="GLProgress — produto">
+        <div class="product-info">
+          <span class="product-tag">Disponível agora</span>
+          <h3>GLProgress</h3>
+          <p>
+            O app definitivo para acompanhar seu tratamento com GLP-1. Registre doses,
+            monitore seu progresso e mantenha a consistência que transforma resultados.
+          </p>
+          <ul class="product-features">
+            <li>Registro e histórico completo de doses</li>
+            <li>Acompanhamento de peso e medidas</li>
+            <li>Lembretes e notificações personalizadas</li>
+            <li>Relatórios visuais do progresso</li>
+            <li>Insights gerados por inteligência artificial</li>
+          </ul>
+          <a href="#contato" class="btn btn-primary" style="align-self: flex-start;">
+            Fale sobre o app
+          </a>
+        </div>
+
+        <div class="product-visual" aria-hidden="true">
+          <div class="app-mockup">
+            <div class="app-header">
+              <div class="app-avatar"></div>
+              <div>
+                <div class="app-name">GLProgress</div>
+                <div class="app-date">28 jun · semana 12</div>
+              </div>
+            </div>
+            <div class="app-metric">
+              <div class="app-metric-label">Peso atual</div>
+              <div class="app-metric-value">78,4 kg</div>
+              <div class="app-bars">
+                <div class="app-bar" style="height:30%"></div>
+                <div class="app-bar" style="height:45%"></div>
+                <div class="app-bar" style="height:55%"></div>
+                <div class="app-bar" style="height:65%"></div>
+                <div class="app-bar" style="height:70%"></div>
+                <div class="app-bar" style="height:80%"></div>
+                <div class="app-bar active" style="height:92%"></div>
+              </div>
+            </div>
+            <div class="app-streak">
+              <div>
+                <div class="app-streak-label">Aderência semanal</div>
+                <div class="app-streak-value">92%</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" aria-labelledby="contato-title">
+    <div class="section-inner">
+      <div class="contato-grid">
+        <div>
+          <p class="section-tag">Entre em contato</p>
+          <h2 id="contato-title">Vamos conversar?</h2>
+          <p class="section-desc">
+            Tem uma ideia, quer saber mais sobre nossos produtos ou apenas bater um papo
+            sobre tecnologia? É só chamar.
+          </p>
+
+          <div class="contact-items">
+            <a href="tel:+5541995984948" class="contact-item" style="text-decoration:none; color:inherit;">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.44 2 2 0 0 1 3.62 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.18 6.18l.98-.98a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div class="contact-text">
+                <strong>(41) 99598-4948</strong>
+                <span>WhatsApp · Ligação</span>
+              </div>
+            </a>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="contact-text">
+                <strong>Rua Virotia, 341 — Curitiba, PR</strong>
+                <span>CEP 80035-240</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-cta-box">
+          <h3>Conheça nossos produtos em primeira mão</h3>
+          <p>
+            Somos um time pequeno e ágil. Isso significa que você fala diretamente com
+            quem constrói. Sem burocracia.
+          </p>
+          <a href="tel:+5541995984948" class="btn btn-white">Ligar agora</a>
+          <a href="https://wa.me/5541995984948" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color:rgba(255,255,255,0.7); border-color:rgba(255,255,255,0.2);">
+            Chamar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <a href="#" class="footer-logo" aria-label="Tiny Teams">
+        <img src="assets/logo.png" alt="Tiny Teams" />
+      </a>
+      <p class="footer-copy">
+        © <span id="year"></span> Tiny Teams. Curitiba, PR — Brasil.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
